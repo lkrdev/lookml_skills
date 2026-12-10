@@ -13,6 +13,10 @@ jobs:
     steps:
       - name: Trigger Website Deploy
         run: |
-          curl -fSL "$DEPLOY_URL"
+          curl -fSL -X POST \
+            -H "Authorization: Bearer $DISPATCH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/lkrdev/website/dispatches \
+            -d '{"event_type":"deploy-website"}'
         env:
-          DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
+          DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
